@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14303a">
+<title>MED-SYNC sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14303a;--mute:#52707b;--teal:#0f6e66;--line:#c9d6db;--bg:#edf3f4;--panel:#fff;--warn:#7c4a03;--warnbg:#fff1d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif}
+body:after{content:"";position:fixed;right:18px;bottom:16px;width:190px;height:127px;background:url("MED-SYNC-logo.png") center/contain no-repeat;opacity:.045;pointer-events:none;z-index:20}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+header{background:var(--ink);color:#fff;padding:18px 22px}
+.wrap{width:min(1040px,calc(100% - 32px));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.brand-logo{width:126px;height:84px;object-fit:contain;filter:brightness(1.45) saturate(1.15)}
+select{font:inherit;border:1px solid #ffffff70;border-radius:8px;padding:7px 10px;background:#ffffff14;color:#fff}
+select option{color:#111}
+main{padding:42px 0 56px}
+.intro{max-width:680px;margin:0 auto 26px;text-align:center}
+.intro h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:0 0 10px}
+.intro p{margin:0;color:var(--mute)}
+.notice{max-width:760px;margin:0 auto 22px;padding:11px 14px;border:1px solid #e8c77d;border-radius:10px;background:var(--warnbg);color:var(--warn)}
+.role-picker{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.role-picker button{border:1px solid var(--teal);border-radius:9px;padding:10px 18px;background:#fff;color:var(--teal)}
+.role-picker button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.auth-mode{display:flex;justify-content:center;gap:6px;margin:0 auto 16px}
+.auth-mode button{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mute);padding:8px 18px}
+.auth-mode button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal);font-weight:700}
+.cards{display:grid;grid-template-columns:minmax(0,520px);justify-content:center;gap:18px}
+.card[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 26px #14303a0d}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.role-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#e5f1ef;color:var(--teal);font-size:1.35rem;font-weight:700}
+h2{font-size:1.25rem;margin:0}
+.card-head p{margin:2px 0 0;color:var(--mute);font-size:.92rem}
+form{display:grid;gap:13px}
+label{display:block;font-weight:700;margin-bottom:5px}
+input{width:100%;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #9fb2b9;border-radius:9px;background:#fff}
+input::placeholder{color:#71848b}
+button{font:inherit;font-weight:700;cursor:pointer}
+.submit{width:100%;border:1px solid var(--teal);border-radius:9px;background:var(--teal);color:#fff;padding:11px 14px}
+.submit:hover{background:#0b5b54}
+.status{min-height:1.5em;margin:0;color:var(--warn);font-size:.92rem}
+.remember{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;font-weight:400;color:var(--mute)}
+.remember input{width:auto;margin:4px 0 0}
+.demo-link{display:block;width:max-content;max-width:100%;margin:24px auto 0;text-align:center;font-weight:700}
+.security{margin:20px auto 0;max-width:760px;text-align:center;color:var(--mute);font-size:.9rem}
+.demo-accounts{max-width:760px;margin:22px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.demo-accounts summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.demo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.demo-account{padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fbfb}
+.demo-account h3{margin:0 0 8px;font-size:1rem}
+.demo-credential{margin:6px 0;font-size:.92rem;overflow-wrap:anywhere}
+.demo-credential button{margin-top:5px;border:1px solid var(--teal);border-radius:7px;background:#fff;color:var(--teal);padding:4px 9px}
+@media(max-width:680px){main{padding:28px 0 40px}.cards{grid-template-columns:1fr}.card{padding:18px}.brand-logo{width:96px;height:64px}body:after{width:125px;height:84px;right:10px;bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(7px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="MED-SYNC.html" aria-label="MED-SYNC home">
+      <img class="brand-logo" src="MED-SYNC-logo.png" alt="">
+    </a>
+    <label><span class="sr-only" data-i="language"></span>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1 id="pageTitle" data-i="title"></h1>
+    <p id="pageIntro" data-i="intro"></p>
+  </section>
+  <p class="notice" role="note" data-i="notice"></p>
+  <div class="auth-mode" role="group" aria-label="Account action">
+    <button id="signInMode" type="button" aria-pressed="true" data-i="signInMode"></button>
+    <button id="signUpMode" type="button" aria-pressed="false" data-i="signUpMode"></button>
+  </div>
+  <div class="role-picker" role="group" aria-label="Choose account type">
+    <button id="guardianRole" type="button" aria-pressed="true" data-i="guardianOption"></button>
+    <button id="patientRole" type="button" aria-pressed="false" data-i="patientOption"></button>
+  </div>
+  <div class="cards">
+    <section id="customerCard" class="card" aria-labelledby="customerTitle">
+      <div class="card-head">
+        <span class="role-icon" aria-hidden="true">G</span>
+        <div><h2 id="customerTitle" data-i="customer"></h2><p data-i="customerHelp"></p></div>
+      </div>
+      <form id="customerForm" novalidate>
+        <div><label for="customerEmail" data-i="email"></label><input id="customerEmail" name="email" type="email" autocomplete="username" required></div>
+        <div><label for="customerPassword" data-i="password"></label><input id="customerPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <label class="remember"><input id="rememberCustomer" type="checkbox"><span data-i="rememberCustomer"></span></label>
+        <button class="submit" type="submit" data-i="customerSubmit"></button>
+        <p id="customerStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="patientCard" class="card" aria-labelledby="patientTitle" hidden>
+      <div class="card-head">
+        <span class="role-icon" aria-hidden="true">P</span>
+        <div><h2 id="patientTitle" data-i="patient"></h2><p data-i="patientHelp"></p></div>
+      </div>
+      <form id="patientForm" novalidate>
+        <div><label for="patientId" data-i="patientId"></label><input id="patientId" name="patientId" autocomplete="username" required></div>
+        <div><label for="patientPin" data-i="pin"></label><input id="patientPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="current-password" required></div>
+        <label class="remember"><input id="rememberPatient" type="checkbox"><span data-i="rememberPatient"></span></label>
+        <button class="submit" type="submit" data-i="patientSubmit"></button>
+        <p id="patientStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="guardianSignupCard" class="card" aria-labelledby="guardianSignupTitle" hidden>
+      <div class="card-head">
+        <span class="role-icon" aria-hidden="true">G</span>
+        <div><h2 id="guardianSignupTitle" data-i="guardianSignupTitle"></h2><p data-i="signupHelp"></p></div>
+      </div>
+      <form id="guardianSignupForm" novalidate>
+        <div><label for="guardianName" data-i="fullName"></label><input id="guardianName" name="name" autocomplete="name" required></div>
+        <div><label for="guardianSignupEmail" data-i="email"></label><input id="guardianSignupEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="guardianSignupPassword" data-i="password"></label><input id="guardianSignupPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div><label for="guardianConfirmPassword" data-i="confirmPassword"></label><input id="guardianConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="submit" type="submit" data-i="createGuardian"></button>
+        <p id="guardianSignupStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="patientSignupCard" class="card" aria-labelledby="patientSignupTitle" hidden>
+      <div class="card-head">
+        <span class="role-icon" aria-hidden="true">P</span>
+        <div><h2 id="patientSignupTitle" data-i="patientSignupTitle"></h2><p data-i="signupHelp"></p></div>
+      </div>
+      <form id="patientSignupForm" novalidate>
+        <div><label for="patientName" data-i="fullName"></label><input id="patientName" name="name" autocomplete="name" required></div>
+        <div><label for="newPatientId" data-i="patientId"></label><input id="newPatientId" name="patientId" autocomplete="username" required></div>
+        <div><label for="newPatientPin" data-i="pin"></label><input id="newPatientPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="new-password" required></div>
+        <div><label for="confirmPatientPin" data-i="confirmPin"></label><input id="confirmPatientPin" name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="new-password" required></div>
+        <button class="submit" type="submit" data-i="createPatient"></button>
+        <p id="patientSignupStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+  <details class="demo-accounts">
+    <summary data-i="demoAccountsTitle"></summary>
+    <div id="demoAccounts" class="demo-list"></div>
+  </details>
+  <a class="demo-link" href="MED-SYNC.html" data-i="demo"></a>
+  <p class="security" data-i="security"></p>
+</main>
+<script>
+const COPY = {
+  en:{title:"Sign in to MED-SYNC",intro:"Choose the sign-in form for your account.",notice:"Demo sign-in: any valid entries open the dashboard. This does not verify identity or protect medical data; connect a secure authentication service before real use.",customer:"Customer / caregiver",customerHelp:"For the person who manages schedules and receives alerts.",email:"Email address",password:"Password",rememberCustomer:"Remember this email on this device (password is never saved)",customerSubmit:"Continue as customer",patient:"Patient",patientHelp:"Use the patient ID and PIN provided during setup.",patientId:"Patient ID or registered phone",pin:"4–6 digit PIN",rememberPatient:"Remember this patient ID on this device (PIN is never saved)",patientSubmit:"Continue as patient",demo:"Open the dashboard demo",security:"This local prototype stores only the account identifier you choose to remember. It does not store passwords or PINs, and it is not a security boundary.",language:"Language",required:"Please complete the required fields.",badPin:"Enter a PIN containing 4 to 6 digits.",auth:"Opening the demo dashboard. This local sign-in has not authenticated your account.",storage:"Account identifier could not be remembered in this browser. Opening the demo dashboard without saving it."},
+  ne:{title:"MED-SYNC मा लगइन गर्नुहोस्",intro:"आफ्नो खाताको लागि उपयुक्त लगइन फाराम छान्नुहोस्।",notice:"डेमो लगइन: मान्य विवरणले ड्यासबोर्ड खोल्छ। यसले पहिचान जाँच्दैन वा स्वास्थ्य डेटा सुरक्षित गर्दैन; वास्तविक प्रयोगअघि सुरक्षित प्रमाणीकरण सेवा जोड्नुहोस्।",customer:"ग्राहक / हेरचाहकर्ता",customerHelp:"तालिका व्यवस्थापन र सूचना प्राप्त गर्ने व्यक्तिका लागि।",email:"इमेल ठेगाना",password:"पासवर्ड",rememberCustomer:"यो उपकरणमा इमेल सम्झनुहोस् (पासवर्ड सुरक्षित हुँदैन)",customerSubmit:"ग्राहकको रूपमा अघि बढ्नुहोस्",patient:"बिरामी",patientHelp:"सेटअप गर्दा दिइएको बिरामी ID र PIN प्रयोग गर्नुहोस्।",patientId:"बिरामी ID वा दर्ता भएको फोन",pin:"४–६ अङ्कको PIN",rememberPatient:"यो उपकरणमा बिरामी ID सम्झनुहोस् (PIN सुरक्षित हुँदैन)",patientSubmit:"बिरामीको रूपमा अघि बढ्नुहोस्",demo:"ड्यासबोर्ड डेमो खोल्नुहोस्",security:"यो स्थानीय नमुनाले सम्झन रोजिएको खाता पहिचान मात्र सुरक्षित गर्छ। पासवर्ड वा PIN सुरक्षित गर्दैन र यो सुरक्षा प्रणाली होइन।",language:"भाषा",required:"कृपया आवश्यक विवरण भर्नुहोस्।",badPin:"४ देखि ६ अङ्कको PIN लेख्नुहोस्।",auth:"डेमो ड्यासबोर्ड खोल्दैछ। यो स्थानीय लगइनले खाता प्रमाणीकरण गरेको छैन।",storage:"यो ब्राउजरमा खाता पहिचान सम्झन सकिएन। सुरक्षित नगरी डेमो ड्यासबोर्ड खोल्दैछ।"},
+  hi:{title:"MED-SYNC में साइन इन करें",intro:"अपने खाते के लिए सही साइन-इन फ़ॉर्म चुनें।",notice:"डेमो साइन-इन: मान्य जानकारी से डैशबोर्ड खुलता है। यह पहचान सत्यापित या मेडिकल डेटा सुरक्षित नहीं करता; वास्तविक उपयोग से पहले सुरक्षित प्रमाणीकरण सेवा जोड़ें।",customer:"ग्राहक / देखभालकर्ता",customerHelp:"समय-सारणी संभालने और अलर्ट पाने वाले व्यक्ति के लिए।",email:"ईमेल पता",password:"पासवर्ड",rememberCustomer:"इस डिवाइस पर ईमेल याद रखें (पासवर्ड सहेजा नहीं जाएगा)",customerSubmit:"ग्राहक के रूप में जारी रखें",patient:"मरीज़",patientHelp:"सेटअप के समय मिला मरीज़ ID और PIN इस्तेमाल करें।",patientId:"मरीज़ ID या पंजीकृत फ़ोन",pin:"4–6 अंकों का PIN",rememberPatient:"इस डिवाइस पर मरीज़ ID याद रखें (PIN सहेजा नहीं जाएगा)",patientSubmit:"मरीज़ के रूप में जारी रखें",demo:"डैशबोर्ड डेमो खोलें",security:"यह स्थानीय प्रोटोटाइप केवल याद रखने के लिए चुनी गई पहचान सहेजता है। पासवर्ड या PIN नहीं; यह सुरक्षा सीमा नहीं है।",language:"भाषा",required:"कृपया सभी ज़रूरी फ़ील्ड भरें।",badPin:"4 से 6 अंकों का PIN दर्ज करें।",auth:"डेमो डैशबोर्ड खोला जा रहा है। इस स्थानीय साइन-इन ने खाते की पुष्टि नहीं की है।",storage:"इस ब्राउज़र में खाता पहचान याद नहीं रखी जा सकी। बिना सहेजे डेमो डैशबोर्ड खोला जा रहा है।"},
+  ta:{title:"MED-SYNC-இல் உள்நுழைக",intro:"உங்கள் கணக்கிற்கான உள்நுழைவு படிவத்தைத் தேர்ந்தெடுக்கவும்.",notice:"மாதிரி உள்நுழைவு: சரியான உள்ளீடுகள் டாஷ்போர்டைத் திறக்கும். இது அடையாளத்தைச் சரிபார்க்கவோ மருத்துவத் தரவைப் பாதுகாக்கவோ செய்யாது; உண்மையான பயன்பாட்டிற்கு முன் பாதுகாப்பான அங்கீகாரச் சேவையை இணைக்கவும்.",customer:"வாடிக்கையாளர் / பராமரிப்பாளர்",customerHelp:"அட்டவணையை நிர்வகித்து எச்சரிக்கைகளைப் பெறுபவருக்கு.",email:"மின்னஞ்சல் முகவரி",password:"கடவுச்சொல்",rememberCustomer:"இந்தச் சாதனத்தில் மின்னஞ்சலை நினைவில் கொள்ளவும் (கடவுச்சொல் சேமிக்கப்படாது)",customerSubmit:"வாடிக்கையாளராகத் தொடர்க",patient:"நோயாளர்",patientHelp:"அமைப்பின்போது வழங்கப்பட்ட நோயாளர் ID மற்றும் PIN-ஐப் பயன்படுத்தவும்.",patientId:"நோயாளர் ID அல்லது பதிவு செய்யப்பட்ட தொலைபேசி",pin:"4–6 இலக்க PIN",rememberPatient:"இந்தச் சாதனத்தில் நோயாளர் ID-ஐ நினைவில் கொள்ளவும் (PIN சேமிக்கப்படாது)",patientSubmit:"நோயாளராகத் தொடர்க",demo:"டாஷ்போர்டு மாதிரியைத் திற",security:"இந்த உள்ளூர் மாதிரி, நினைவில் வைக்கத் தேர்ந்தெடுத்த கணக்கு அடையாளத்தை மட்டுமே சேமிக்கும். கடவுச்சொல் அல்லது PIN சேமிக்கப்படாது; இது பாதுகாப்பு எல்லை அல்ல.",language:"மொழி",required:"தேவையான விவரங்களை நிரப்பவும்.",badPin:"4 முதல் 6 இலக்க PIN-ஐ உள்ளிடவும்.",auth:"மாதிரி டாஷ்போர்டு திறக்கப்படுகிறது. இந்த உள்ளூர் உள்நுழைவு கணக்கை அங்கீகரிக்கவில்லை.",storage:"இந்த உலாவியில் கணக்கு அடையாளத்தை நினைவில் வைக்க முடியவில்லை. சேமிக்காமல் மாதிரி டாஷ்போர்டு திறக்கப்படுகிறது."}
+};
+Object.assign(COPY.en,{
+  notice:"New accounts are stored in this browser only. This prototype does not protect real medical data; use a secure server for real accounts.",
+  customer:"Guardian / caregiver",customerHelp:"For the person who manages schedules and receives alerts.",customerSubmit:"Continue as guardian",
+  guardianOption:"Guardian / caregiver",patientOption:"Patient",demoAccountsTitle:"Demo accounts — choose one to fill the sign-in form",
+  useGuardian:"Use guardian login",usePatient:"Use patient login",invalidLogin:"Those details do not match a demo account. Check the credentials or choose a sample account.",
+  auth:"Account recognized. Opening the dashboard.",
+  signInMode:"Sign in",signUpMode:"Sign up",fullName:"Full name",confirmPassword:"Confirm password",confirmPin:"Confirm PIN",
+  signupPageTitle:"Create a MED-SYNC account",signupIntro:"Choose whether you are registering as a guardian or patient.",
+  guardianSignupTitle:"Create a guardian account",patientSignupTitle:"Create a patient account",signupHelp:"Saved only in this browser. Guardian passwords need 8+ characters; patient PINs need 4–6 digits.",
+  createGuardian:"Create guardian account",createPatient:"Create patient account",passwordMismatch:"Passwords do not match.",
+  pinMismatch:"PINs do not match.",duplicateAccount:"An account with that email or patient ID already exists.",
+  signupSuccess:"Account created. You can now sign in.",signupStorageError:"Could not save this account in browser storage. Nothing was created.",
+  savedAccountError:"Could not read the saved local accounts. Check this browser's storage settings."
+});
+Object.assign(COPY.ne,{
+  notice:"नयाँ खाता यो ब्राउजरमा मात्र सुरक्षित हुन्छ। यो नमुनाले वास्तविक स्वास्थ्य डेटा सुरक्षित गर्दैन; वास्तविक खाताका लागि सुरक्षित सर्भर चाहिन्छ।",
+  customer:"अभिभावक / हेरचाहकर्ता",customerSubmit:"अभिभावकको रूपमा अघि बढ्नुहोस्",
+  guardianOption:"अभिभावक / हेरचाहकर्ता",patientOption:"बिरामी",demoAccountsTitle:"डेमो खाताहरू — लगइन फाराम भर्न छान्नुहोस्",
+  useGuardian:"अभिभावक लगइन",usePatient:"बिरामी लगइन",invalidLogin:"यी विवरण कुनै डेमो खातासँग मिलेनन्। विवरण जाँच्नुहोस् वा नमुना खाता छान्नुहोस्।",
+  auth:"खाता भेटियो। ड्यासबोर्ड खोल्दैछ।",
+  signInMode:"लगइन",signUpMode:"दर्ता",fullName:"पूरा नाम",confirmPassword:"पासवर्ड पुष्टि गर्नुहोस्",confirmPin:"PIN पुष्टि गर्नुहोस्",
+  signupPageTitle:"MED-SYNC खाता बनाउनुहोस्",signupIntro:"अभिभावक वा बिरामीको रूपमा दर्ता गर्न छान्नुहोस्।",
+  guardianSignupTitle:"अभिभावक खाता बनाउनुहोस्",patientSignupTitle:"बिरामी खाता बनाउनुहोस्",signupHelp:"यो ब्राउजरमा मात्र सुरक्षित हुन्छ। अभिभावक पासवर्ड कम्तीमा ८ र बिरामीको PIN ४–६ अङ्कको हुनुपर्छ।",
+  createGuardian:"अभिभावक खाता बनाउनुहोस्",createPatient:"बिरामी खाता बनाउनुहोस्",passwordMismatch:"पासवर्डहरू मिलेका छैनन्।",
+  pinMismatch:"PIN मिलेका छैनन्।",duplicateAccount:"यो इमेल वा बिरामी ID भएको खाता पहिल्यै छ।",
+  signupSuccess:"खाता बन्यो। अब लगइन गर्न सक्नुहुन्छ।",signupStorageError:"ब्राउजरमा खाता सुरक्षित गर्न सकिएन। खाता बनाइएको छैन।",
+  savedAccountError:"ब्राउजरमा सुरक्षित खाता पढ्न सकिएन। भण्डारण सेटिङ जाँच्नुहोस्।"
+});
+Object.assign(COPY.hi,{
+  notice:"नए खाते केवल इसी ब्राउज़र में सहेजे जाते हैं। यह प्रोटोटाइप असली मेडिकल डेटा सुरक्षित नहीं करता; असली खातों के लिए सुरक्षित सर्वर ज़रूरी है।",
+  customer:"अभिभावक / देखभालकर्ता",customerSubmit:"अभिभावक के रूप में जारी रखें",
+  guardianOption:"अभिभावक / देखभालकर्ता",patientOption:"मरीज़",demoAccountsTitle:"डेमो खाते — साइन-इन फ़ॉर्म भरने के लिए चुनें",
+  useGuardian:"अभिभावक लॉगिन",usePatient:"मरीज़ लॉगिन",invalidLogin:"यह जानकारी किसी डेमो खाते से मेल नहीं खाती। विवरण जाँचें या नमूना खाता चुनें।",
+  auth:"खाता मिल गया। डैशबोर्ड खोला जा रहा है।",
+  signInMode:"साइन इन",signUpMode:"साइन अप",fullName:"पूरा नाम",confirmPassword:"पासवर्ड की पुष्टि करें",confirmPin:"PIN की पुष्टि करें",
+  signupPageTitle:"MED-SYNC खाता बनाएँ",signupIntro:"अभिभावक या मरीज़ के रूप में पंजीकरण चुनें।",
+  guardianSignupTitle:"अभिभावक खाता बनाएँ",patientSignupTitle:"मरीज़ खाता बनाएँ",signupHelp:"यह इसी ब्राउज़र में सहेजा जाएगा। अभिभावक पासवर्ड 8+ और मरीज़ PIN 4–6 अंकों का होना चाहिए।",
+  createGuardian:"अभिभावक खाता बनाएँ",createPatient:"मरीज़ खाता बनाएँ",passwordMismatch:"पासवर्ड मेल नहीं खाते।",
+  pinMismatch:"PIN मेल नहीं खाते।",duplicateAccount:"इस ईमेल या मरीज़ ID वाला खाता पहले से मौजूद है।",
+  signupSuccess:"खाता बन गया। अब साइन इन कर सकते हैं।",signupStorageError:"खाता ब्राउज़र में सहेजा नहीं जा सका। खाता नहीं बनाया गया।",
+  savedAccountError:"सहेजे गए स्थानीय खाते नहीं पढ़े जा सके। ब्राउज़र स्टोरेज सेटिंग जाँचें।"
+});
+Object.assign(COPY.ta,{
+  notice:"புதிய கணக்குகள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். இந்த மாதிரி உண்மையான மருத்துவத் தரவைப் பாதுகாக்காது; உண்மையான கணக்குகளுக்கு பாதுகாப்பான சேவையகம் தேவை.",
+  customer:"பாதுகாவலர் / பராமரிப்பாளர்",customerSubmit:"பாதுகாவலராகத் தொடர்க",
+  guardianOption:"பாதுகாவலர் / பராமரிப்பாளர்",patientOption:"நோயாளர்",demoAccountsTitle:"மாதிரி கணக்குகள் — உள்நுழைவு படிவத்தை நிரப்பத் தேர்ந்தெடுக்கவும்",
+  useGuardian:"பாதுகாவலர் உள்நுழைவு",usePatient:"நோயாளர் உள்நுழைவு",invalidLogin:"இந்த விவரங்கள் மாதிரி கணக்குடன் பொருந்தவில்லை. விவரங்களைச் சரிபார்க்கவும் அல்லது மாதிரி கணக்கைத் தேர்ந்தெடுக்கவும்.",
+  auth:"கணக்கு சரிபார்க்கப்பட்டது. டாஷ்போர்டு திறக்கப்படுகிறது.",
+  signInMode:"உள்நுழை",signUpMode:"பதிவு செய்",fullName:"முழுப் பெயர்",confirmPassword:"கடவுச்சொல்லை உறுதிப்படுத்தவும்",confirmPin:"PIN-ஐ உறுதிப்படுத்தவும்",
+  signupPageTitle:"MED-SYNC கணக்கை உருவாக்கு",signupIntro:"பாதுகாவலராகவோ நோயாளியாகவோ பதிவு செய்யத் தேர்ந்தெடுக்கவும்.",
+  guardianSignupTitle:"பாதுகாவலர் கணக்கை உருவாக்கு",patientSignupTitle:"நோயாளர் கணக்கை உருவாக்கு",signupHelp:"இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். பாதுகாவலர் கடவுச்சொல் 8+ எழுத்துகளும் நோயாளர் PIN 4–6 இலக்கங்களும் இருக்க வேண்டும்.",
+  createGuardian:"பாதுகாவலர் கணக்கை உருவாக்கு",createPatient:"நோயாளர் கணக்கை உருவாக்கு",passwordMismatch:"கடவுச்சொற்கள் பொருந்தவில்லை.",
+  pinMismatch:"PIN-கள் பொருந்தவில்லை.",duplicateAccount:"இந்த மின்னஞ்சல் அல்லது நோயாளர் ID-க்கு கணக்கு ஏற்கனவே உள்ளது.",
+  signupSuccess:"கணக்கு உருவாக்கப்பட்டது. இப்போது உள்நுழையலாம்.",signupStorageError:"உலாவியில் கணக்கைச் சேமிக்க முடியவில்லை. கணக்கு உருவாக்கப்படவில்லை.",
+  savedAccountError:"சேமித்த உள்ளூர் கணக்குகளைப் படிக்க முடியவில்லை. உலாவி சேமிப்பு அமைப்புகளைச் சரிபார்க்கவும்."
+});
+const DEMO_ACCOUNTS = [
+  {guardian:{name:"Guardian One",email:"guardian1@medibox.demo",password:"CareDemo1!"},patient:{name:"Patient One",id:"PAT-1001",pin:"1357"}},
+  {guardian:{name:"Guardian Two",email:"guardian2@medibox.demo",password:"CareDemo2!"},patient:{name:"Patient Two",id:"PAT-1002",pin:"2468"}},
+  {guardian:{name:"Guardian Three",email:"guardian3@medibox.demo",password:"CareDemo3!"},patient:{name:"Patient Three",id:"PAT-1003",pin:"3579"}},
+  {guardian:{name:"Guardian Four",email:"guardian4@medibox.demo",password:"CareDemo4!"},patient:{name:"Patient Four",id:"PAT-1004",pin:"4680"}}
+];
+const REGISTERED_USERS_KEY = "medibox.registeredUsers";
+const HASH_ITERATIONS = 210000;
+let language = "en", authMode = "signin", selectedRole = "guardian";
+const text = key => COPY[language][key] || COPY.en[key] || key;
+const bytesToHex = bytes => Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+function hexToBytes(hex){
+  if (typeof hex !== "string" || !/^(?:[0-9a-f]{2})+$/i.test(hex)) throw new Error("Invalid saved salt.");
+  return Uint8Array.from(hex.match(/.{2}/g), byte => parseInt(byte, 16));
+}
+async function deriveSecret(secret, salt, iterations){
+  if (!window.crypto || !window.crypto.subtle) throw new Error("Web Crypto is unavailable in this browser context.");
+  const material = await window.crypto.subtle.importKey("raw", new TextEncoder().encode(secret), "PBKDF2", false, ["deriveBits"]);
+  const bits = await window.crypto.subtle.deriveBits({name:"PBKDF2", salt, iterations, hash:"SHA-256"}, material, 256);
+  return bytesToHex(new Uint8Array(bits));
+}
+function readRegisteredUsers(){
+  const raw = localStorage.getItem(REGISTERED_USERS_KEY);
+  if (!raw) return [];
+  const users = JSON.parse(raw);
+  if (!Array.isArray(users)) throw new Error("Saved account data is not a list.");
+  return users;
+}
+function translate(){
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-i]").forEach(node => node.textContent = text(node.dataset.i));
+  document.querySelector("#pageTitle").textContent = text(authMode === "signup" ? "signupPageTitle" : "title");
+  document.querySelector("#pageIntro").textContent = text(authMode === "signup" ? "signupIntro" : "intro");
+  document.querySelector("#language").value = language;
+  renderDemoAccounts();
+}
+function setRole(role){
+  selectedRole = role === "patient" ? "patient" : "guardian";
+  document.querySelector("#guardianRole").setAttribute("aria-pressed", String(selectedRole === "guardian"));
+  document.querySelector("#patientRole").setAttribute("aria-pressed", String(selectedRole === "patient"));
+  renderAuthCards();
+}
+function setAuthMode(mode){
+  authMode = mode === "signup" ? "signup" : "signin";
+  document.querySelector("#signInMode").setAttribute("aria-pressed", String(authMode === "signin"));
+  document.querySelector("#signUpMode").setAttribute("aria-pressed", String(authMode === "signup"));
+  document.querySelector("#pageTitle").textContent = text(authMode === "signup" ? "signupPageTitle" : "title");
+  document.querySelector("#pageIntro").textContent = text(authMode === "signup" ? "signupIntro" : "intro");
+  renderAuthCards();
+}
+function renderAuthCards(){
+  const guardian = selectedRole === "guardian", signup = authMode === "signup";
+  document.querySelector("#customerCard").hidden = !guardian || signup;
+  document.querySelector("#patientCard").hidden = guardian || signup;
+  document.querySelector("#guardianSignupCard").hidden = !guardian || !signup;
+  document.querySelector("#patientSignupCard").hidden = guardian || !signup;
+  document.querySelector(".demo-accounts").hidden = signup;
+}
+function renderDemoAccounts(){
+  const root = document.querySelector("#demoAccounts");
+  if (!root) return;
+  root.innerHTML = DEMO_ACCOUNTS.map((account, index) => `
+    <article class="demo-account">
+      <h3>Demo pair ${index + 1}</h3>
+      <div class="demo-credential"><b>${account.guardian.name}</b><br>Email: ${account.guardian.email}<br>Password: ${account.guardian.password}<br>
+        <button type="button" data-demo-role="guardian" data-demo-index="${index}">${text("useGuardian")}</button>
+      </div>
+      <div class="demo-credential"><b>${account.patient.name}</b><br>Patient ID: ${account.patient.id}<br>PIN: ${account.patient.pin}<br>
+        <button type="button" data-demo-role="patient" data-demo-index="${index}">${text("usePatient")}</button>
+      </div>
+    </article>`).join("");
+}
+async function verifySavedAccount(role, identifier, secret){
+  const users = readRegisteredUsers();
+  const account = users.find(user => user && user.role === role &&
+    typeof user.identifier === "string" && user.identifier.toLowerCase() === identifier.toLowerCase());
+  if (!account) return null;
+  if (typeof account.salt !== "string" || typeof account.hash !== "string" ||
+      !/^[0-9a-f]{64}$/i.test(account.hash) || !Number.isInteger(account.iterations) ||
+      account.iterations < 10000 || account.iterations > 1000000 || typeof account.name !== "string") {
+    throw new Error("Saved account record is invalid.");
+  }
+  const candidate = await deriveSecret(secret, hexToBytes(account.salt), account.iterations);
+  return candidate === account.hash ? account : null;
+}
+function finishLogin(profile, identifier, isPatient, status){
+  const remember = document.getElementById(isPatient ? "rememberPatient" : "rememberCustomer").checked;
+  const key = isPatient ? "medibox.rememberedPatient" : "medibox.rememberedCustomer";
+  try{
+    if (remember) localStorage.setItem(key, identifier);
+    else localStorage.removeItem(key);
+    localStorage.setItem("medibox.lastRole", profile.role);
+    localStorage.setItem("medibox.demoSession", JSON.stringify(profile));
+    status.textContent = text("auth");
+  }catch(error){
+    console.error("Could not save the sign-in state.", error);
+    status.textContent = text("storage");
+  }
+  window.setTimeout(() => window.location.assign("MED-SYNC.html"), 700);
+}
+async function validateAndExplain(form, statusId, isPatient){
+  const status = document.getElementById(statusId);
+  status.textContent = "";
+  if (!form.checkValidity()) {
+    status.textContent = isPatient && !/^[0-9]{4,6}$/.test(form.elements.pin.value) ? text("badPin") : text("required");
+    form.reportValidity();
+    return;
+  }
+  const role = isPatient ? "patient" : "guardian";
+  const identifier = isPatient ? form.elements.patientId.value.trim() : form.elements.email.value.trim().toLowerCase();
+  const credential = isPatient ? form.elements.pin.value : form.elements.password.value;
+  const demo = DEMO_ACCOUNTS.find(item => isPatient
+    ? item.patient.id.toLowerCase() === identifier.toLowerCase() && item.patient.pin === credential
+    : item.guardian.email.toLowerCase() === identifier && item.guardian.password === credential);
+  let profile = demo ? {
+    role,
+    name: isPatient ? demo.patient.name : demo.guardian.name,
+    patientId: demo.patient.id
+  } : null;
+  if (!profile) {
+    try{
+      const saved = await verifySavedAccount(role, identifier, credential);
+      if (saved) profile = {role, name:saved.name, patientId:role === "patient" ? saved.identifier : ""};
+    }catch(error){
+      console.error("Could not verify the saved local account.", error);
+      status.textContent = text("savedAccountError");
+      return;
+    }
+  }
+  if (!profile) {
+    status.textContent = text("invalidLogin");
+    return;
+  }
+  finishLogin(profile, identifier, isPatient, status);
+}
+async function createLocalAccount(form, role){
+  const status = document.getElementById(role === "patient" ? "patientSignupStatus" : "guardianSignupStatus");
+  status.textContent = "";
+  if (!form.checkValidity()) {
+    status.textContent = text("required");
+    form.reportValidity();
+    return;
+  }
+  const name = form.elements.name.value.trim();
+  const identifier = role === "patient"
+    ? form.elements.patientId.value.trim()
+    : form.elements.email.value.trim().toLowerCase();
+  const secret = role === "patient" ? form.elements.pin.value : form.elements.password.value;
+  const confirmation = role === "patient" ? form.elements.confirmPin.value : form.elements.confirmPassword.value;
+  if (secret !== confirmation) {
+    status.textContent = text(role === "patient" ? "pinMismatch" : "passwordMismatch");
+    return;
+  }
+  try{
+    const users = readRegisteredUsers();
+    const duplicate = users.some(user => user && user.role === role &&
+      typeof user.identifier === "string" && user.identifier.toLowerCase() === identifier.toLowerCase());
+    const demoDuplicate = DEMO_ACCOUNTS.some(account => role === "patient"
+      ? account.patient.id.toLowerCase() === identifier.toLowerCase()
+      : account.guardian.email.toLowerCase() === identifier);
+    if (duplicate || demoDuplicate) {
+      status.textContent = text("duplicateAccount");
+      return;
+    }
+    if (!window.crypto || !window.crypto.getRandomValues) throw new Error("Secure random generator is unavailable.");
+    const salt = window.crypto.getRandomValues(new Uint8Array(16));
+    const record = {
+      role,
+      name,
+      identifier,
+      salt:bytesToHex(salt),
+      hash:await deriveSecret(secret, salt, HASH_ITERATIONS),
+      iterations:HASH_ITERATIONS
+    };
+    users.push(record);
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+    form.reset();
+    setRole(role);
+    setAuthMode("signin");
+    if (role === "patient") document.querySelector("#patientId").value = identifier;
+    else document.querySelector("#customerEmail").value = identifier;
+    document.getElementById(role === "patient" ? "patientStatus" : "customerStatus").textContent = text("signupSuccess");
+  }catch(error){
+    console.error("Could not create a local demo account.", error);
+    status.textContent = text("signupStorageError");
+  }
+}
+function loadRemembered(){
+  try{
+    const customer = localStorage.getItem("medibox.rememberedCustomer");
+    const patient = localStorage.getItem("medibox.rememberedPatient");
+    if (customer) { document.querySelector("#customerEmail").value = customer; document.querySelector("#rememberCustomer").checked = true; }
+    if (patient) { document.querySelector("#patientId").value = patient; document.querySelector("#rememberPatient").checked = true; }
+    setRole(localStorage.getItem("medibox.lastRole") === "patient" ? "patient" : "guardian");
+  }catch(error){
+    console.error("Could not load remembered account identifiers.", error);
+    document.querySelector("#customerStatus").textContent = text("storage");
+    document.querySelector("#patientStatus").textContent = text("storage");
+    setRole("guardian");
+  }
+}
+document.querySelector("#language").addEventListener("change", event => { language = event.target.value; translate(); });
+document.querySelector("#signInMode").addEventListener("click", () => setAuthMode("signin"));
+document.querySelector("#signUpMode").addEventListener("click", () => setAuthMode("signup"));
+document.querySelector("#guardianRole").addEventListener("click", () => setRole("guardian"));
+document.querySelector("#patientRole").addEventListener("click", () => setRole("patient"));
+document.querySelector("#demoAccounts").addEventListener("click", event => {
+  const button = event.target.closest("button[data-demo-role]");
+  if (!button) return;
+  const index = Number(button.dataset.demoIndex);
+  const account = DEMO_ACCOUNTS[index];
+  if (!Number.isInteger(index) || !account) return;
+  const isPatient = button.dataset.demoRole === "patient";
+  setRole(isPatient ? "patient" : "guardian");
+  if (isPatient) {
+    document.querySelector("#patientId").value = account.patient.id;
+    document.querySelector("#patientPin").value = account.patient.pin;
+  } else {
+    document.querySelector("#customerEmail").value = account.guardian.email;
+    document.querySelector("#customerPassword").value = account.guardian.password;
+  }
+});
+document.querySelector("#customerForm").addEventListener("submit", event => {
+  event.preventDefault();
+  validateAndExplain(event.currentTarget, "customerStatus", false);
+});
+document.querySelector("#patientForm").addEventListener("submit", event => {
+  event.preventDefault();
+  validateAndExplain(event.currentTarget, "patientStatus", true);
+});
+document.querySelector("#guardianSignupForm").addEventListener("submit", event => {
+  event.preventDefault();
+  createLocalAccount(event.currentTarget, "guardian");
+});
+document.querySelector("#patientSignupForm").addEventListener("submit", event => {
+  event.preventDefault();
+  createLocalAccount(event.currentTarget, "patient");
+});
+translate();
+loadRemembered();
+</script>
+</body>
+</html>
